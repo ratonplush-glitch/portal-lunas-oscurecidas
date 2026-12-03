@@ -25,209 +25,195 @@
 <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
 <style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial,Helvetica,sans-serif;
+:root{
+    --verde:#0b553b;
+    --verde-hover:#157349;
+    --dorado:#d2b26c;
+    --borde:#68c8ea;
+    --gris:#f1f1f1;
+    --texto:#222;
 }
-
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+html{min-height:100%;background:#fff}
 body{
-background:#ffffff url("/assets/fondos/fondo.png") repeat;
-background-size:1950px;
-color:#222;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    background:#fff url("/assets/fondos/fondo.png") repeat;
+    background-size:1950px;
+    color:var(--texto);
 }
-
 header{
-background:#0b553b;
-border-bottom:4px solid #d2b26c;
-padding:10px 35px;
-display:flex;
-align-items:center;
-justify-content:space-between;
+    min-height:84px;
+    background:var(--verde);
+    border-bottom:4px solid var(--dorado);
+    padding:7px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    flex:0 0 auto;
 }
-
-.logo{
-width:95px;
-height:95px;
-object-fit:contain;
-}
-
-.centro{
-flex:1;
-text-align:center;
-padding:0 20px;
-}
-
+.logo{width:70px;height:70px;object-fit:contain;flex:0 0 70px}
+.centro{flex:1;min-width:0;text-align:center;padding:0 12px}
 .centro h1{
-color:#d8b26d;
-font-size:25px;
-font-weight:bold;
-line-height:38px;
+    color:#d8b26d;
+    font-size:25px;
+    font-weight:700;
+    line-height:1.25;
+    letter-spacing:.1px;
 }
-
 .contenedor{
-width:96%;
-max-width:1120px;
-margin:26px auto;
+    width:calc(100% - 36px);
+    max-width:1020px;
+    margin:22px auto 28px;
+    flex:1 0 auto;
 }
-
 .panel{
-background:#fff;
-border:1px solid #68c8ea;
-border-radius:4px;
-overflow:hidden;
-box-shadow:0 3px 10px rgba(0,0,0,.12);
+    width:100%;
+    background:#fff;
+    border:1px solid #68c8ea;
+    border-radius:4px;
+    overflow:hidden;
+    box-shadow:0 2px 7px rgba(0,0,0,.10);
 }
-
 .panelTitulo{
-background:#f3f3f3;
-padding:18px;
-font-size:22px;
-font-weight:bold;
+    background:#f2f2f2;
+    border-bottom:1px solid #dedede;
+    padding:13px 18px;
+    font-size:21px;
+    font-weight:700;
+    color:#222;
 }
-
-.panelBody{
-padding:20px;
-}
-
+.panelBody{padding:18px 19px 20px}
 .fila{
-display:flex;
-align-items:center;
-margin-bottom:18px;
+    display:flex;
+    align-items:center;
+    gap:0;
+    margin-bottom:15px;
 }
-
-label{
-width:190px;
-font-size:16px;
+.fila label{
+    display:block;
+    width:190px;
+    flex:0 0 190px;
+    font-size:15px;
+    color:#333;
 }
-
-select{
-width:420px;
-height:42px;
-padding:8px;
-border:1px solid #cfcfcf;
-border-radius:4px;
-font-size:15px;
+select,.campo-consulta{
+    width:420px;
+    max-width:100%;
+    height:39px;
+    padding:8px 11px;
+    border:1px solid #cfcfcf;
+    border-radius:4px;
+    background:#fff;
+    color:#333;
+    font-size:14px;
+    outline:none;
 }
-
-input{
-width:420px;
-height:42px;
-padding:10px;
-border:1px solid #cfcfcf;
-border-radius:4px;
-font-size:15px;
+select:focus,.campo-consulta:focus{border-color:#8ab7c4;box-shadow:0 0 0 2px rgba(104,200,234,.14)}
+.captchaFila{
+    margin-left:190px;
+    margin-top:2px;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    flex-wrap:wrap;
 }
-
+.g-recaptcha{min-height:78px}
 button{
-background:#0b553b;
-color:white;
-border:none;
-padding:12px 28px;
-border-radius:4px;
-font-size:15px;
-font-weight:bold;
-cursor:pointer;
-margin-left:15px;
+    min-height:38px;
+    background:var(--verde);
+    color:#fff;
+    border:0;
+    padding:10px 25px;
+    border-radius:4px;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+    margin:0;
+    white-space:nowrap;
 }
-
-button:hover{
-background:#157349;
-}
-
-#resultado{
-display:none;
-margin-top:30px;
-}
-
+button:hover{background:var(--verde-hover)}
+button:focus-visible{outline:3px solid rgba(11,85,59,.25);outline-offset:2px}
+#resultado{display:none;margin-top:24px}
 .tablaResponsive{
-width:100%;
-overflow-x:auto;
--webkit-overflow-scrolling:touch;
+    width:100%;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    border:1px solid #d8d8d8;
 }
-
 .tablaResponsive table{
-width:100%;
-min-width:1000px;
-border-collapse:collapse;
-border-spacing:0;
-background:#fff;
+    width:100%;
+    min-width:1000px;
+    border-collapse:collapse;
+    border-spacing:0;
+    background:#fff;
 }
-
 th{
-background:#efefef;
-padding:12px;
-border:1px solid #d8d8d8;
-text-align:left;
-font-size:14px;
+    background:#efefef;
+    padding:11px 9px;
+    border:1px solid #d8d8d8;
+    text-align:left;
+    font-size:13px;
+    font-weight:700;
+    color:#222;
 }
-
 td{
-padding:12px;
-border:1px solid #d8d8d8;
-font-size:14px;
+    padding:11px 9px;
+    border:1px solid #d8d8d8;
+    font-size:13px;
+    color:#222;
+    overflow-wrap:anywhere;
 }
-
-#btnPDF{
-margin-top:20px;
+.resultadoPie{
+    margin-top:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:14px;
+    font-size:14px;
 }
-
+#btnPDF{margin:0;padding:11px 24px}
 footer{
-margin-top:40px;
-background:#0b553b;
-color:white;
-text-align:center;
-padding:18px;
+    width:100%;
+    margin-top:auto;
+    background:var(--verde);
+    color:#fff;
+    text-align:center;
+    padding:16px 18px;
+    flex:0 0 auto;
 }
-
-footer p:first-child{
-font-size:17px;
-font-weight:bold;
-margin-bottom:10px;
+footer p:first-child{font-size:16px;font-weight:700;margin-bottom:8px}
+footer p:last-child{font-size:14px}
+.enlace-seo{text-align:center;padding:14px 12px 18px;font-size:14px}
+.enlace-seo a{color:#153c9a;text-decoration:underline}
+@media(max-width:900px){
+    header{padding:8px 16px;gap:10px}
+    .logo{width:60px;height:60px;flex-basis:60px}
+    .centro h1{font-size:20px}
+    .contenedor{max-width:760px}
 }
-
-footer p:last-child{
-font-size:15px;
+@media(max-width:640px){
+    header{min-height:74px;padding:7px 10px;gap:7px}
+    .logo{width:48px;height:48px;flex-basis:48px}
+    .centro{padding:0 3px}
+    .centro h1{font-size:13px;line-height:1.25}
+    .contenedor{width:calc(100% - 20px);margin:14px auto 20px}
+    .panelTitulo{font-size:18px;padding:12px 14px}
+    .panelBody{padding:14px 12px 16px}
+    .fila{display:block;margin-bottom:13px}
+    .fila label{width:100%;margin-bottom:7px;font-size:14px}
+    select,.campo-consulta{width:100%;height:40px}
+    .captchaFila{margin:3px 0 0;gap:12px;align-items:flex-start}
+    .captchaFila button{width:auto;min-width:140px}
+    .resultadoPie{align-items:stretch}
+    #btnPDF{width:100%}
+    footer{padding:13px 12px}
+    footer p:first-child{font-size:13px;line-height:1.4}
+    footer p:last-child{font-size:12px}
 }
-
-@media(max-width:768px){
-
-header{
-flex-direction:column;
-padding:15px;
-}
-
-.logo{
-width:75px;
-height:75px;
-}
-
-.centro h1{
-font-size:18px;
-line-height:30px;
-}
-
-.fila{
-flex-direction:column;
-align-items:flex-start;
-}
-
-label{
-width:100%;
-margin-bottom:8px;
-}
-
-select,
-input,
-button{
-width:100%;
-margin-left:0;
-}
-
-}
-
 </style>
 
 </head>
@@ -261,43 +247,30 @@ PORTAL DE CONSULTAS AL CIUDADANO PARA VEHÍCULOS CON PERMISO DE LUNAS OSCURECIDA
 <div class="panelBody">
 
 <div class="fila">
-
-<label>Tipo de Búsqueda:</label>
-
+<label for="tipoBusqueda">Tipo de Búsqueda:</label>
 <select id="tipoBusqueda">
-
 <option value="placa">Placa</option>
-
 <option value="certificado">Certificado</option>
-
 </select>
-
 </div>
 
 <div class="fila">
-
-<label id="lblBusqueda">
-Ingrese Nro de Placa
-</label>
-
+<label id="lblBusqueda" for="placa">Ingrese Nro de Placa</label>
 <input
-type="text"
-id="placa"
-placeholder="Ingrese Nro de Placa">
+    class="campo-consulta"
+    type="text"
+    id="placa"
+    placeholder="Ingrese Nro de Placa"
+    autocomplete="off"
+    maxlength="30">
+</div>
 
-<div style="display:flex;align-items:center;gap:15px;flex-wrap:wrap;">
-
+<div class="captchaFila">
 <div
-class="g-recaptcha"
-data-sitekey="6LfxPbwtAAAAABZx9lhW7CleImt8FR8pXnRuNDck">
+    class="g-recaptcha"
+    data-sitekey="6LfxPbwtAAAAABZx9lhW7CleImt8FR8pXnRuNDck">
 </div>
-
-<button onclick="consultar()">
-CONSULTAR
-</button>
-
-</div>
-
+<button type="button" onclick="consultar()">CONSULTAR</button>
 </div>
 
 <div id="resultado">
@@ -348,7 +321,7 @@ CONSULTAR
 
 </div>
 
-<div style="margin-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;">
+<div class="resultadoPie">
 
 <div>
 
@@ -640,27 +613,28 @@ document.getElementById("rFecha").textContent =
             registro.propietario || "";
 
 
-        document.getElementById("btnPDF").onclick = function(){
+        document.getElementById("btnPDF").onclick = function () {
+            const archivo = String(registro.archivo_pdf || "").trim();
 
-            if(!registro.archivo_pdf){
-
-                alert("Este registro no tiene PDF.");
-
+            if (!archivo) {
+                alert("Este registro no tiene un certificado PDF adjunto.");
                 return;
-
             }
 
+            let url;
+            try {
+                url = new URL(archivo, window.location.origin);
+            } catch (error) {
+                alert("El enlace del certificado no es válido.");
+                return;
+            }
 
-            window.open(
+            if (url.protocol !== "https:" && url.protocol !== "http:") {
+                alert("El enlace del certificado no es seguro.");
+                return;
+            }
 
-                registro.archivo_pdf.startsWith("http")
-                    ? registro.archivo_pdf
-                    : "/uploads/" + registro.archivo_pdf,
-
-                "_blank"
-
-            );
-
+            window.open(url.href, "_blank", "noopener,noreferrer");
         };
 
 
@@ -684,7 +658,7 @@ document.getElementById("rFecha").textContent =
 </script>
 
 
-<div style="text-align:center; margin-top:20px;">
+<div class="enlace-seo">
 
 <a href="/permiso-lunas-polarizadas-peru.html">
 
